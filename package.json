@@ -43,7 +43,9 @@
     "preversion": "npm config set sign-git-tag true && npm run lint && npm test && rm -rf dist/",
     "dist:jsdelivr": "node ./docs/dist-to-jsdelivr.js",
     "version": "npm run build && npm run dist:jsdelivr && git add -A",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "prepare": "npm run build"
+
   },
   "dependencies": {
     "resonance-audio": "1.0.0"
