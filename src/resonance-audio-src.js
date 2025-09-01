@@ -167,7 +167,7 @@ AFRAME.registerComponent('resonance-audio-src', {
       this.el.setObject3D(
         visName,
         new THREE.Mesh(
-          new THREE.SphereBufferGeometry(this.data.minDistance, 36, 18),
+          new THREE.SphereGeometry(this.data.minDistance, 36, 18),
           new THREE.MeshStandardMaterial({
             color: 0xffffff,
             metalness: 0,
@@ -458,7 +458,7 @@ AFRAME.registerPrimitive('a-resonance-audio-src', {
 
     gain: 'resonance-audio-src.gain',
     'min-distance': 'resonance-audio-src.minDistance',
-    'max-distance': 'resonance-audio-src.maxDistaonce',
+    'max-distance': 'resonance-audio-src.maxDistance',
     'directivity-pattern': 'resonance-audio-src.directivityPattern',
     'source-width': 'resonance-audio-src.sourceWidth',
     rolloff: 'resonance-audio-src.rolloff',

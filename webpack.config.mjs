@@ -94,8 +94,14 @@ const pkgconfig = {
     new CopyWebpackPlugin({
       patterns: [
         {
-          from: path.resolve(__dirname, 'node_modules/aframe/dist/aframe-*'),
-          to: path.resolve(__dirname, 'dist/assets/aframe/[name][ext]'),
+          context: path.resolve(__dirname, 'node_modules/aframe/dist'),
+          from: 'aframe-*',
+          to: 'assets/aframe/[name][ext]',
+        },
+        {
+          context: path.resolve(__dirname, 'node_modules/aframe/dist'),
+          from: 'aframe-v*.min.js',
+          to: 'assets/aframe/aframe.min.js',
         },
         {
           context: 'docs/static/',

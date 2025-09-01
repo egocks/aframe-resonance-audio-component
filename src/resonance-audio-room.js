@@ -112,7 +112,7 @@ AFRAME.registerComponent('resonance-audio-room', {
       this.el.setObject3D(
         visName,
         new THREE.Mesh(
-          new THREE.BoxBufferGeometry(this.data.width, this.data.height, this.data.depth),
+          new THREE.BoxGeometry(this.data.width, this.data.height, this.data.depth),
           new THREE.MeshStandardMaterial({
             color: 0xffffff,
             metalness: 0,
