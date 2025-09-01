@@ -345,7 +345,7 @@ AFRAME.registerComponent('resonance-audio-src', {
     this.defaultAudioEl = null
 
     return room
-  },
+  },    
 
   /**
    * Connect a HTMLMediaElement or MediaStream to the room's AudioContext.
@@ -374,19 +374,21 @@ AFRAME.registerComponent('resonance-audio-src', {
    * @param {HTMLMediaElement} el - the media element
    */
   connectWithElement (el) {
-    this.connected.element = this.connect(el, this.room.audioContext.createMediaElementSource)
+    onceWhenLoaded(this.room.el, () => {
+      this.connected.element = this.connect(el, this.room.audioContext.createMediaElementSource)
 
-    if (!this.connected.element) { return }
-    // Warn when an element with a stream was connected.
-    if (this.sound.srcObject) {
-      warn("can't use a HTMLMediaElement that contains a stream. Connect the stream itself.")
-    }
-    // Apply playback settings.
-    this.updatePlaybackSettings() // TODO this shouldn't be here
-    // Play the audio.
-    if (this.sound.getAttribute('autoplay')) {
-      this.sound.play().then().catch(w => warn(w))
-    }
+      if (!this.connected.element) { return }
+      // Warn when an element with a stream was connected.
+      if (this.sound.srcObject) {
+        warn("can't use a HTMLMediaElement that contains a stream. Connect the stream itself.")
+      }
+      // Apply playback settings.
+      this.updatePlaybackSettings() // TODO this shouldn't be here
+      // Play the audio.
+      if (this.sound.getAttribute('autoplay')) {
+        this.sound.play().then().catch(w => warn(w))
+      }
+    })
   },
 
   /**
